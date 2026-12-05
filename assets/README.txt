@@ -2,7 +2,7 @@ PORTFOLIO — MINIMAL PROTOTYPE
 
 Dateien:
 - index.html
-- assets/logo.png
+- assets/logo.ai
 
 So testest du es:
 1. ZIP entpacken.
