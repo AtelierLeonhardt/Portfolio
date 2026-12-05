@@ -205,6 +205,46 @@ h1 {
 .project-year { text-align: right; }
 .project-meta { text-transform: uppercase; }
 
+
+/* Automatically generated project archive */
+.archive-link-wrap { display:flex; justify-content:center; padding-top:38px; }
+.archive-link {
+  border:1px solid var(--line); background:transparent; color:var(--ink);
+  padding:17px 22px; cursor:pointer; font:9px "DM Mono",monospace;
+  text-transform:uppercase; letter-spacing:.1em; transition:background .25s, color .25s;
+}
+.archive-link:hover { background:var(--ink); color:var(--paper); }
+.archive-window {
+  position:fixed; inset:0; z-index:40; overflow-y:auto; background:var(--paper);
+  opacity:0; visibility:hidden; transform:translateY(18px);
+  transition:opacity .3s, transform .35s, visibility .35s;
+}
+.archive-window.is-open { opacity:1; visibility:visible; transform:translateY(0); }
+.archive-inner { padding:100px var(--gutter) 90px; }
+.archive-heading { display:flex; justify-content:space-between; align-items:end; border-bottom:1px solid var(--line); padding-bottom:20px; margin-bottom:28px; }
+.archive-heading h2 { margin:0; font-size:clamp(38px,7vw,86px); font-weight:300; letter-spacing:-.06em; }
+.archive-heading p { max-width:240px; color:var(--muted); font-size:10px; line-height:1.6; }
+.archive-close {
+  position:fixed; z-index:42; top:22px; right:var(--gutter); border:0; background:var(--paper);
+  color:var(--ink); cursor:pointer; font:9px "DM Mono",monospace; text-transform:uppercase; letter-spacing:.1em;
+}
+.archive-list { border-top:1px solid var(--line); }
+.archive-item {
+  width:100%; display:grid; grid-template-columns:55px minmax(0,1fr) 180px 65px; gap:18px;
+  align-items:center; min-height:88px; padding:16px 0; border:0; border-bottom:1px solid var(--line);
+  background:transparent; color:inherit; text-align:left; cursor:pointer;
+}
+.archive-item:hover .archive-title { transform:translateX(10px); }
+.archive-title { font-size:clamp(23px,3.6vw,46px); font-weight:300; letter-spacing:-.05em; transition:transform .3s; }
+.archive-meta,.archive-number { color:var(--muted); font:8px "DM Mono",monospace; text-transform:uppercase; line-height:1.6; }
+.archive-number:last-child { text-align:right; }
+@media(max-width:700px) {
+ .archive-inner { padding-top:85px; }
+ .archive-heading { display:block; }
+ .archive-item { grid-template-columns:32px minmax(0,1fr) 48px; gap:10px; min-height:75px; }
+ .archive-meta { display:none; }
+}
+
 /* About */
 .about {
   padding: 130px var(--gutter) 145px;
@@ -279,8 +319,25 @@ h1 {
   gap: 7vw;
   align-items: start;
 }
+.detail-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.detail-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #e8e6df;
+  object-fit: cover;
+}
+.detail-gallery img:first-of-type {
+  grid-column: 1 / -1;
+}
 .detail-image-placeholder {
   min-height: 360px;
+  grid-column: 1 / -1;
   background: #e8e6df;
   display: grid;
   place-items: center;
@@ -326,6 +383,7 @@ footer {
   .about { grid-template-columns: 1fr; gap: 55px; padding-top: 95px; }
   .detail-grid { grid-template-columns: 1fr; }
   .detail-image-placeholder { min-height: 240px; }
+  .detail-gallery { grid-template-columns: 1fr; }
   footer { gap: 20px; flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -372,11 +430,7 @@ footer {
     </div>
     <div class="spatial-world" id="spatialWorld">
       <div class="world-grid" aria-hidden="true"></div><div class="world-axis" aria-hidden="true"></div>
-      <button class="world-plane" data-project="clara" type="button"><span class="plane-number">01 / 2026</span><strong>metamorph<br>CLARA</strong><small>Basel · Bestand / Aufstockung</small><i class="plane-drawing"></i></button>
-      <button class="world-plane" data-project="erlebnisraum" type="button"><span class="plane-number">02 / 2026</span><strong>Erlebnis-<br>raum</strong><small>Burgdorf · Licht / Farbe</small><i class="plane-drawing"></i></button>
-      <button class="world-plane" data-project="tellplatz" type="button"><span class="plane-number">03 / 2025</span><strong>Tellplatz</strong><small>Basel · Städtebau</small><i class="plane-drawing"></i></button>
-      <button class="world-plane" data-project="emmenhof" type="button"><span class="plane-number">04 / 2025</span><strong>Emmenhof-<br>areal</strong><small>Derendingen · Wohnen</small><i class="plane-drawing"></i></button>
-      <button class="world-plane" data-project="archive" type="button"><span class="plane-number">05 / 2024—26</span><strong>Archive</strong><small>Modelle / Zeichnungen</small><i class="plane-drawing"></i></button>
+
     </div>
     <div class="spatial-caption"><span>Spatial archive / interactive layers</span><span>Hover · Select · Explore</span></div>
   </section>
@@ -387,38 +441,9 @@ footer {
       <span class="micro">01 — 05</span>
     </div>
 
-    <!-- EDIT: Project title, category, location and year directly below -->
-    <div class="project-list">
-      <button class="project" data-project="clara" type="button">
-        <span class="project-number">01</span>
-        <span class="project-title">metamorph CLARA</span>
-        <span class="project-meta">Bestand + Aufstockung<br>Holz / Lehm / Kupfer</span>
-        <span class="project-number project-year">2026</span>
-      </button>
-      <button class="project" data-project="erlebnisraum" type="button">
-        <span class="project-number">02</span>
-        <span class="project-title">Erlebnisraum</span>
-        <span class="project-meta">Dachwelt<br>Licht / Farbe / Raum</span>
-        <span class="project-number project-year">2026</span>
-      </button>
-      <button class="project" data-project="tellplatz" type="button">
-        <span class="project-number">03</span>
-        <span class="project-title">Tellplatz</span>
-        <span class="project-meta">Städtebau<br>Bestand / Platz / Rhythmus</span>
-        <span class="project-number project-year">2025</span>
-      </button>
-      <button class="project" data-project="emmenhof" type="button">
-        <span class="project-number">04</span>
-        <span class="project-title">Emmenhofareal</span>
-        <span class="project-meta">Wohnen / Areal<br>Städtebau / Typologie</span>
-        <span class="project-number project-year">2025</span>
-      </button>
-      <button class="project" data-project="archive" type="button">
-        <span class="project-number">05</span>
-        <span class="project-title">Archive</span>
-        <span class="project-meta">Models / Drawings<br>Fragments</span>
-        <span class="project-number project-year">2024—26</span>
-      </button>
+    <div class="project-list" id="latestProjects"></div>
+    <div class="archive-link-wrap">
+      <button class="archive-link" id="openArchive" type="button">Weitere Projekte ansehen <span aria-hidden="true">↗</span></button>
     </div>
   </section>
 
@@ -441,6 +466,19 @@ footer {
   <span>Portfolio</span>
 </footer>
 
+
+<!-- Separate full-screen window for all projects -->
+<section class="archive-window" id="archiveWindow" aria-hidden="true">
+  <button class="archive-close" id="archiveClose" type="button">Schliessen ×</button>
+  <div class="archive-inner">
+    <div class="archive-heading">
+      <div><p class="eyebrow">Complete project archive / 01—10</p><h2>Alle Projekte.</h2></div>
+      <p>Das vollständige Archiv. Wähle ein Projekt, um die Detailansicht zu öffnen.</p>
+    </div>
+    <div class="archive-list" id="allProjectsList"></div>
+  </div>
+</section>
+
 <!-- Project detail panel. Texts below are editable in this HTML. -->
 <section class="project-detail" id="projectDetail" aria-hidden="true">
   <button class="detail-close" id="detailClose" type="button">Close ×</button>
@@ -451,8 +489,10 @@ footer {
     </div>
     <h2 class="detail-title" id="detailTitle">Project title</h2>
     <div class="detail-grid">
-      <div class="detail-image-placeholder" id="detailImagePlaceholder">
-        Add project image here
+      <div class="detail-gallery" id="detailGallery">
+        <div class="detail-image-placeholder" id="detailImagePlaceholder">
+          Projektbilder in assets/projects/ ablegen
+        </div>
       </div>
       <div class="detail-copy">
         <h3>Concept</h3>
@@ -465,56 +505,249 @@ footer {
 </section>
 
 <script>
-/* EDIT: Project detail content is collected here for easy maintenance. */
-const projectContent = {
-  clara: {
-    title: "metamorph CLARA",
-    location: "Basel / 2026",
-    concept: "HIER DEINEN TEXT ZUM PROJEKT EINFÜGEN.",
-    strategy: "HIER WEITERE INFORMATIONEN ZU KONZEPT, KONSTRUKTION ODER MATERIAL EINFÜGEN."
+/* PROJEKTVERWALTUNG
+   Neues Projekt: einen vollständigen Eintrag in dieser Liste kopieren.
+   Die fünf Projekte mit dem höchsten Jahr erscheinen automatisch auf der Startseite.
+   Alle Projekte erscheinen zusätzlich im vollständigen Archiv.
+*/
+const projectContent = [
+  {
+    "id": "musterprojekt-1",
+    "title": "Musterprojekt 1",
+    "year": 2026,
+    "location": "Basel / Schweiz",
+    "category": "Architekturprojekt",
+    "concept": "Hier die Projektidee und den räumlichen Ansatz beschreiben.",
+    "strategy": "Hier Konstruktion, Material, Nutzung und besondere Entwurfsentscheidungen ergänzen.",
+    "images": [
+      "assets/projects/musterprojekt-1/01-cover.jpg",
+      "assets/projects/musterprojekt-1/02-plan.jpg",
+      "assets/projects/musterprojekt-1/03-schnitt.jpg",
+      "assets/projects/musterprojekt-1/04-modell.jpg",
+      "assets/projects/musterprojekt-1/05-detail.jpg"
+    ]
   },
-  erlebnisraum: {
-    title: "Erlebnisraum",
-    location: "Burgdorf / 2026",
-    concept: "HIER DEINEN TEXT ZUM PROJEKT EINFÜGEN.",
-    strategy: "HIER WEITERE INFORMATIONEN ZU KONZEPT, KONSTRUKTION ODER MATERIAL EINFÜGEN."
+  {
+    "id": "musterprojekt-2",
+    "title": "Musterprojekt 2",
+    "year": 2025,
+    "location": "Basel / Schweiz",
+    "category": "Architekturprojekt",
+    "concept": "Hier die Projektidee und den räumlichen Ansatz beschreiben.",
+    "strategy": "Hier Konstruktion, Material, Nutzung und besondere Entwurfsentscheidungen ergänzen.",
+    "images": [
+      "assets/projects/musterprojekt-2/01-cover.jpg",
+      "assets/projects/musterprojekt-2/02-plan.jpg",
+      "assets/projects/musterprojekt-2/03-schnitt.jpg",
+      "assets/projects/musterprojekt-2/04-modell.jpg",
+      "assets/projects/musterprojekt-2/05-detail.jpg"
+    ]
   },
-  tellplatz: {
-    title: "Tellplatz",
-    location: "Basel / 2025",
-    concept: "HIER DEINEN TEXT ZUM PROJEKT EINFÜGEN.",
-    strategy: "HIER WEITERE INFORMATIONEN ZU KONZEPT, KONSTRUKTION ODER MATERIAL EINFÜGEN."
+  {
+    "id": "musterprojekt-3",
+    "title": "Musterprojekt 3",
+    "year": 2024,
+    "location": "Basel / Schweiz",
+    "category": "Architekturprojekt",
+    "concept": "Hier die Projektidee und den räumlichen Ansatz beschreiben.",
+    "strategy": "Hier Konstruktion, Material, Nutzung und besondere Entwurfsentscheidungen ergänzen.",
+    "images": [
+      "assets/projects/musterprojekt-3/01-cover.jpg",
+      "assets/projects/musterprojekt-3/02-plan.jpg",
+      "assets/projects/musterprojekt-3/03-schnitt.jpg",
+      "assets/projects/musterprojekt-3/04-modell.jpg",
+      "assets/projects/musterprojekt-3/05-detail.jpg"
+    ]
   },
-  emmenhof: {
-    title: "Emmenhofareal",
-    location: "Derendingen / 2025",
-    concept: "HIER DEINEN TEXT ZUM PROJEKT EINFÜGEN.",
-    strategy: "HIER WEITERE INFORMATIONEN ZU KONZEPT, KONSTRUKTION ODER MATERIAL EINFÜGEN."
+  {
+    "id": "musterprojekt-4",
+    "title": "Musterprojekt 4",
+    "year": 2023,
+    "location": "Basel / Schweiz",
+    "category": "Architekturprojekt",
+    "concept": "Hier die Projektidee und den räumlichen Ansatz beschreiben.",
+    "strategy": "Hier Konstruktion, Material, Nutzung und besondere Entwurfsentscheidungen ergänzen.",
+    "images": [
+      "assets/projects/musterprojekt-4/01-cover.jpg",
+      "assets/projects/musterprojekt-4/02-plan.jpg",
+      "assets/projects/musterprojekt-4/03-schnitt.jpg",
+      "assets/projects/musterprojekt-4/04-modell.jpg",
+      "assets/projects/musterprojekt-4/05-detail.jpg"
+    ]
   },
-  archive: {
-    title: "Archive",
-    location: "2024—2026",
-    concept: "HIER DEINEN TEXT ZUM ARCHIV EINFÜGEN.",
-    strategy: "HIER WEITERE INFORMATIONEN ZU ZEICHNUNGEN, MODELLEN UND STUDIEN EINFÜGEN."
+  {
+    "id": "musterprojekt-5",
+    "title": "Musterprojekt 5",
+    "year": 2022,
+    "location": "Basel / Schweiz",
+    "category": "Architekturprojekt",
+    "concept": "Hier die Projektidee und den räumlichen Ansatz beschreiben.",
+    "strategy": "Hier Konstruktion, Material, Nutzung und besondere Entwurfsentscheidungen ergänzen.",
+    "images": [
+      "assets/projects/musterprojekt-5/01-cover.jpg",
+      "assets/projects/musterprojekt-5/02-plan.jpg",
+      "assets/projects/musterprojekt-5/03-schnitt.jpg",
+      "assets/projects/musterprojekt-5/04-modell.jpg",
+      "assets/projects/musterprojekt-5/05-detail.jpg"
+    ]
+  },
+  {
+    "id": "musterprojekt-6",
+    "title": "Musterprojekt 6",
+    "year": 2021,
+    "location": "Basel / Schweiz",
+    "category": "Architekturprojekt",
+    "concept": "Hier die Projektidee und den räumlichen Ansatz beschreiben.",
+    "strategy": "Hier Konstruktion, Material, Nutzung und besondere Entwurfsentscheidungen ergänzen.",
+    "images": [
+      "assets/projects/musterprojekt-6/01-cover.jpg",
+      "assets/projects/musterprojekt-6/02-plan.jpg",
+      "assets/projects/musterprojekt-6/03-schnitt.jpg",
+      "assets/projects/musterprojekt-6/04-modell.jpg",
+      "assets/projects/musterprojekt-6/05-detail.jpg"
+    ]
+  },
+  {
+    "id": "musterprojekt-7",
+    "title": "Musterprojekt 7",
+    "year": 2020,
+    "location": "Basel / Schweiz",
+    "category": "Architekturprojekt",
+    "concept": "Hier die Projektidee und den räumlichen Ansatz beschreiben.",
+    "strategy": "Hier Konstruktion, Material, Nutzung und besondere Entwurfsentscheidungen ergänzen.",
+    "images": [
+      "assets/projects/musterprojekt-7/01-cover.jpg",
+      "assets/projects/musterprojekt-7/02-plan.jpg",
+      "assets/projects/musterprojekt-7/03-schnitt.jpg",
+      "assets/projects/musterprojekt-7/04-modell.jpg",
+      "assets/projects/musterprojekt-7/05-detail.jpg"
+    ]
+  },
+  {
+    "id": "musterprojekt-8",
+    "title": "Musterprojekt 8",
+    "year": 2019,
+    "location": "Basel / Schweiz",
+    "category": "Architekturprojekt",
+    "concept": "Hier die Projektidee und den räumlichen Ansatz beschreiben.",
+    "strategy": "Hier Konstruktion, Material, Nutzung und besondere Entwurfsentscheidungen ergänzen.",
+    "images": [
+      "assets/projects/musterprojekt-8/01-cover.jpg",
+      "assets/projects/musterprojekt-8/02-plan.jpg",
+      "assets/projects/musterprojekt-8/03-schnitt.jpg",
+      "assets/projects/musterprojekt-8/04-modell.jpg",
+      "assets/projects/musterprojekt-8/05-detail.jpg"
+    ]
+  },
+  {
+    "id": "musterprojekt-9",
+    "title": "Musterprojekt 9",
+    "year": 2018,
+    "location": "Basel / Schweiz",
+    "category": "Architekturprojekt",
+    "concept": "Hier die Projektidee und den räumlichen Ansatz beschreiben.",
+    "strategy": "Hier Konstruktion, Material, Nutzung und besondere Entwurfsentscheidungen ergänzen.",
+    "images": [
+      "assets/projects/musterprojekt-9/01-cover.jpg",
+      "assets/projects/musterprojekt-9/02-plan.jpg",
+      "assets/projects/musterprojekt-9/03-schnitt.jpg",
+      "assets/projects/musterprojekt-9/04-modell.jpg",
+      "assets/projects/musterprojekt-9/05-detail.jpg"
+    ]
+  },
+  {
+    "id": "musterprojekt-10",
+    "title": "Musterprojekt 10",
+    "year": 2017,
+    "location": "Basel / Schweiz",
+    "category": "Architekturprojekt",
+    "concept": "Hier die Projektidee und den räumlichen Ansatz beschreiben.",
+    "strategy": "Hier Konstruktion, Material, Nutzung und besondere Entwurfsentscheidungen ergänzen.",
+    "images": [
+      "assets/projects/musterprojekt-10/01-cover.jpg",
+      "assets/projects/musterprojekt-10/02-plan.jpg",
+      "assets/projects/musterprojekt-10/03-schnitt.jpg",
+      "assets/projects/musterprojekt-10/04-modell.jpg",
+      "assets/projects/musterprojekt-10/05-detail.jpg"
+    ]
   }
-};
+];
+
+const sortedProjects = [...projectContent].sort((a, b) => b.year - a.year || a.id.localeCompare(b.id));
+const latestProjects = sortedProjects.slice(0, 5);
+
+function projectButton(project, index, className) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = className;
+  button.dataset.project = project.id;
+  if (className === "world-plane") {
+    button.innerHTML = `<span class="plane-number">${String(index + 1).padStart(2, "0")} / ${project.year}</span><strong>${project.title}</strong><small>${project.location} · ${project.category}</small><i class="plane-drawing"></i>`;
+  } else if (className === "project") {
+    button.innerHTML = `<span class="project-number">${String(index + 1).padStart(2, "0")}</span><span class="project-title">${project.title}</span><span class="project-meta">${project.category}<br>${project.location}</span><span class="project-number project-year">${project.year}</span>`;
+  } else {
+    button.innerHTML = `<span class="archive-number">${String(index + 1).padStart(2, "0")}</span><span class="archive-title">${project.title}</span><span class="archive-meta">${project.category}<br>${project.location}</span><span class="archive-number">${project.year}</span>`;
+  }
+  button.addEventListener("click", () => openProject(project));
+  return button;
+}
+
+const spatialPlanes = document.getElementById("spatialWorld");
+const latestList = document.getElementById("latestProjects");
+const allProjectsList = document.getElementById("allProjectsList");
+
+latestProjects.forEach((project, index) => {
+  spatialPlanes.appendChild(projectButton(project, index, "world-plane"));
+  latestList.appendChild(projectButton(project, index, "project"));
+});
+sortedProjects.forEach((project, index) => {
+  allProjectsList.appendChild(projectButton(project, index, "archive-item"));
+});
 
 const detail = document.getElementById("projectDetail");
 const closeButton = document.getElementById("detailClose");
+const archiveWindow = document.getElementById("archiveWindow");
+const archiveClose = document.getElementById("archiveClose");
 
-document.querySelectorAll(".project, .world-plane").forEach((button) => {
-  button.addEventListener("click", () => {
-    const item = projectContent[button.dataset.project];
-    document.getElementById("detailTitle").textContent = item.title;
-    document.getElementById("detailLocation").textContent = item.location;
-    document.getElementById("detailConcept").textContent = item.concept;
-    document.getElementById("detailStrategy").textContent = item.strategy;
-    detail.classList.add("is-open");
-    detail.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    closeButton.focus();
+function openProject(item) {
+  document.getElementById("detailTitle").textContent = item.title;
+  document.getElementById("detailLocation").textContent = `${item.location} / ${item.year}`;
+  document.getElementById("detailConcept").textContent = item.concept;
+  document.getElementById("detailStrategy").textContent = item.strategy;
+
+  const gallery = document.getElementById("detailGallery");
+  gallery.innerHTML = "";
+  (item.images || []).forEach((path, index) => {
+    const img = document.createElement("img");
+    img.src = path;
+    img.alt = item.title + " – Bild " + (index + 1);
+    img.loading = "lazy";
+    img.onerror = () => img.remove();
+    gallery.appendChild(img);
   });
+  if (!item.images || item.images.length === 0) {
+    gallery.innerHTML = '<div class="detail-image-placeholder">Projektbilder in assets/projects/ ablegen</div>';
+  }
+  archiveWindow.classList.remove("is-open");
+  archiveWindow.setAttribute("aria-hidden", "true");
+  detail.classList.add("is-open");
+  detail.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  closeButton.focus();
+}
+
+document.getElementById("openArchive").addEventListener("click", () => {
+  archiveWindow.classList.add("is-open");
+  archiveWindow.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  archiveClose.focus();
 });
+function closeArchive() {
+  archiveWindow.classList.remove("is-open");
+  archiveWindow.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+archiveClose.addEventListener("click", closeArchive);
 
 function closeDetail() {
   detail.classList.remove("is-open");
@@ -538,6 +771,7 @@ if (spatialWorld && !window.matchMedia("(prefers-reduced-motion: reduce)").match
 }
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && detail.classList.contains("is-open")) closeDetail();
+  if (event.key === "Escape" && archiveWindow.classList.contains("is-open")) closeArchive();
 });
 </script>
 </body>

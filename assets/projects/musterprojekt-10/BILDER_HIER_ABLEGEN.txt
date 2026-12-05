@@ -1,0 +1,14 @@
+MUSTERPROJEKT 10
+
+Bilder für dieses Projekt hier ablegen:
+- 01-cover.jpg  (Hauptbild)
+- 02-plan.jpg   (Grundriss)
+- 03-schnitt.jpg (Schnitt)
+- 04-modell.jpg (Modell / Perspektive)
+- 05-detail.jpg (Material / Detail)
+
+Du kannst weniger Bilder verwenden. Nicht vorhandene Bilder werden übersprungen.
+Die Dateinamen müssen exakt stimmen (Gross-/Kleinschreibung beachten).
+
+Projekttexte und Projektjahr bearbeitest du zentral in index.html im Array
+const projectContent = [ ... ].
